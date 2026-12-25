@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Poster for Salt and Smoke">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c415c"/><stop offset="1" stop-color="#0c1420"/></linearGradient><radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#aec6e8"/><stop offset="1" stop-color="#aec6e8" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<circle cx="400" cy="330" r="230" fill="url(#moon)" opacity=".55"/>
+<circle cx="400" cy="330" r="105" fill="#aec6e8"/>
+<circle cx="362" cy="305" r="95" fill="#2c415c" opacity=".35"/>
+
+<path d="M0 700 Q200 650 400 695 T800 685 L800 1000 L0 1000 Z" fill="#070b12" opacity=".85"/><g stroke="#aec6e8" stroke-width="4" opacity=".55"><path d="M80 790 H300"/><path d="M420 840 H700"/><path d="M160 900 H520"/></g><path d="M560 640 L640 560 L660 655 Z" fill="#05070a"/>
+<text x="400" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="8" fill="#f3ede0" opacity=".75">MOONROOM STUDIOS</text>
+<text x="400" y="880" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="62" fill="#f7f2e7">SALT AND SMOKE</text>
+<text x="400" y="930" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="28" fill="#aec6e8">a short film</text>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "voice": "a3a4aa242aaf431ea8ec2c4b3bb332fa",
+  "lang": "en",
+  "style": "Cinematic trailer narration. Resonant, calm, confident adult voice. Slow, deliberate pace with natural pauses between sentences.",
+  "lines": [
+    { "id": "tension", "text": "Ten songs, five films — and nobody knows what's actually ready." },
+    { "id": "moonrise", "text": "Moonroom brings every release into one calm room." },
+    { "id": "library", "text": "Track every poster, every production stage, and every readiness score — at a glance." },
+    { "id": "workspace", "text": "Move the stage, tick the asset, and the number updates for the whole studio." },
+    { "id": "public", "text": "And every release gets a page worth sharing — poster, player, credits, and links." },
+    { "id": "magic", "text": "Copy one link — and it opens anywhere." },
+    { "id": "endclose", "text": "Moonroom. Built for the studio. Live now." }
+  ],
+  "bgm": { "mode": "retrieve", "query": "cinematic trailer dark moody piano strings slow build inspirational" }
+}

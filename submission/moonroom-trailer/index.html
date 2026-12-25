@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0a0d12;
+        --cream: #f3ede0;
+        --gold: #e9c46a;
+        --muted: #9aa7ba;
+        --bad: #f0716a;
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground);
+        font-family: var(--font-body); color: var(--cream);
+      }
+      #root { width: 100%; height: 100%; position: relative; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .stars {
+        position: absolute; inset: -40px;
+        background-image:
+          radial-gradient(2px 2px at 24px 34px, rgba(243,237,224,.9), transparent 60%),
+          radial-gradient(1.5px 1.5px at 90px 120px, rgba(243,237,224,.7), transparent 60%),
+          radial-gradient(2.5px 2.5px at 150px 60px, rgba(233,196,106,.85), transparent 60%),
+          radial-gradient(1.5px 1.5px at 60px 170px, rgba(243,237,224,.65), transparent 60%),
+          radial-gradient(1px 1px at 170px 150px, rgba(243,237,224,.55), transparent 60%);
+        background-size: 190px 210px;
+      }
+      .moon {
+        position: absolute; left: 50%; top: 44%; width: 320px; height: 320px; margin: -160px 0 0 -160px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 38% 38%, #f4d58a, #e9c46a 55%, rgba(233,196,106,.15) 78%, transparent 82%);
+      }
+      .moon-shadow {
+        position: absolute; left: calc(50% - 112px); top: calc(44% - 184px); width: 280px; height: 280px;
+        border-radius: 50%; background: var(--ground); opacity: .88;
+      }
+      .intro-words { position: absolute; z-index: 5; left: 0; right: 0; top: 66%; text-align: center; }
+      .intro-words .line { font-family: var(--font-display); font-size: 80px; font-weight: 700; line-height: 1.12; }
+      .intro-words .gold { color: var(--gold); }
+      .shot { position: absolute; inset: 0; overflow: hidden; background: var(--ground); }
+      .shot img, .shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .vid { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .cap {
+        position: absolute; z-index: 40; left: 72px; bottom: 64px; max-width: 760px;
+        background: rgba(10,13,18,.78); border: 1px solid rgba(233,196,106,.35);
+        border-left: 6px solid var(--gold); border-radius: 14px; padding: 26px 32px;
+      }
+      .cap h2 { font-family: var(--font-display); font-size: 54px; font-weight: 700; line-height: 1.05; }
+      .cap p { margin-top: 10px; font-size: 28px; color: var(--muted); line-height: 1.35; }
+      .cap-top { top: 28px; bottom: auto; left: auto; right: 56px; padding: 18px 24px; }
+      .cap-top h2 { font-size: 44px; }
+      .cap-mob { left: 96px; top: 38%; bottom: auto; }
+      .phone-frame { position: absolute; right: 180px; top: 30px; height: 1020px; border-radius: 28px; overflow: hidden; border: 1px solid rgba(233,196,106,.45); box-shadow: 0 40px 100px rgba(0,0,0,.65); }
+      .phone-frame img { height: 1020px; width: auto; display: block; }
+      .steps { position: absolute; left: 96px; top: 50%; transform: translateY(-50%); width: 640px; }
+      .steps .step { font-size: 34px; font-weight: 700; margin-bottom: 34px; line-height: 1.3; }
+      .steps .step span { color: var(--gold); font-family: var(--font-display); font-size: 40px; margin-right: 14px; }
+      .steps .small { font-size: 24px; color: var(--muted); font-weight: 400; }
+      .frame-side { position: absolute; right: 72px; top: 50%; transform: translateY(-50%); width: 980px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(233,196,106,.4); box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+      .frame-side img { width: 100%; display: block; }
+      .endcard {
+        position: absolute; z-index: 30; inset: 0; background: rgba(10,13,18,.92);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      }
+      .endcard .mark { font-size: 120px; color: var(--gold); line-height: 1; }
+      .endcard .word { font-family: var(--font-display); font-size: 92px; font-weight: 800; letter-spacing: .06em; margin-top: 18px; }
+      .endcard .url { font-size: 38px; font-weight: 700; color: var(--gold); margin-top: 26px; }
+      .endcard .repo { font-size: 28px; color: var(--muted); margin-top: 12px; }
+
+      /* Tension opener */
+      .chaos-poster { position: absolute; z-index: 1; width: 360px; border-radius: 14px; overflow: hidden; opacity: .55; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+      .chaos-poster img { width: 100%; display: block; }
+      .tension-words { position: absolute; z-index: 5; left: 0; right: 0; top: 40%; text-align: center; }
+      .tension-words .tline { font-size: 104px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.08; text-transform: uppercase; }
+      .tension-words .tbad { color: var(--bad); }
+      .tension-kicker { position: absolute; z-index: 5; top: 34px; left: 0; right: 0; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .4em; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44" data-width="1920" data-height="1080">
+
+      <!-- T1 · 0-3s Tension -->
+      <section id="t1" class="clip" data-start="0" data-duration="3" data-track-index="0" data-layout-allow-overflow>
+        <div class="tension-kicker">MOONROOM STUDIOS</div>
+        <img id="p1" class="chaos-poster" style="left:110px; top:80px;" src="assets/posters/midnight-signals.svg" alt="" />
+        <img id="p2" class="chaos-poster" style="left:520px; top:150px;" src="assets/posters/after-the-rain.svg" alt="" />
+        <img id="p3" class="chaos-poster" style="left:930px; top:60px;" src="assets/posters/monsoon-letters.svg" alt="" />
+        <img id="p4" class="chaos-poster" style="left:1320px; top:140px;" src="assets/posters/the-last-reel.svg" alt="" />
+        <img id="p5" class="chaos-poster" style="left:310px; top:520px;" src="assets/posters/paper-moons.svg" alt="" />
+        <img id="p6" class="chaos-poster" style="left:1180px; top:530px;" src="assets/posters/salt-and-smoke.svg" alt="" />
+        <div class="tension-words">
+          <div id="tl1" class="tline">10 songs.</div>
+          <div id="tl2" class="tline">5 films.</div>
+          <div id="tl3" class="tline tbad">Zero control.</div>
+        </div>
+      </section>
+
+      <!-- S1 · 3-7.5s Moonrise reveal -->
+      <section id="s1" class="clip" data-start="3" data-duration="4.5" data-track-index="0">
+        <div class="stars"></div>
+        <div id="moon" class="moon"></div>
+        <div id="moonshadow" class="moon-shadow"></div>
+        <div class="intro-words">
+          <div id="w1" class="line">Every song.</div>
+          <div id="w2" class="line gold">Every film.</div>
+          <div id="w3" class="line">One room.</div>
+        </div>
+      </section>
+
+      <!-- DASH · 7.5-11.5s Real countdown recording -->
+      <section id="sdash" class="clip" data-start="7.5" data-duration="4" data-track-index="0" data-layout-allow-overflow>
+        <div class="shot"><img id="dashimg" src="assets/01-dashboard.png" alt="Moonroom dashboard with live countdown hero" /></div>
+        <div id="capdash" class="cap">
+          <h2>The next release, front and centre</h2>
+          <p>Countdown, stats and what's pending — one glance.</p>
+        </div>
+      </section>
+
+      <!-- S2 · 11.5-19s Library -->
+      <section id="s2" class="clip" data-start="11.5" data-duration="7.5" data-track-index="0" data-layout-allow-overflow>
+        <div class="shot"><img id="s2img" src="assets/02-library.png" alt="Moonroom release library with poster grid" /></div>
+        <div id="cap2" class="cap">
+          <h2>Release Library</h2>
+          <p>Every poster, stage and readiness score — in one place.</p>
+        </div>
+      </section>
+
+      <!-- S3 · 19-23s Workspace REAL recording: tick -> 100% -->
+      <section id="s3" class="clip" data-start="19" data-duration="4" data-track-index="0" data-layout-allow-overflow>
+        <div class="shot">
+          <img id="wsb" src="assets/ws-before.png" alt="Workspace before ticking credits — 75 percent ready" />
+          <img id="wsa" src="assets/ws-after.png" alt="Workspace after ticking credits — 100 percent ready" style="position:absolute; inset:0; opacity:0;" />
+        </div>
+        <div id="cap3" class="cap">
+          <h2>Tick one asset. 100% ready.</h2>
+          <p>Watch the number — and the actions list — update.</p>
+        </div>
+      </section>
+
+      <!-- S4 · 23-28.8s Public REAL recording: play + scroll to credits/links -->
+      <video id="vpub" class="clip vid" muted playsinline preload="auto" src="assets/clips/public.mp4" data-start="23" data-duration="5.8" data-track-index="0"></video>
+      <div id="cap4w" class="clip" data-start="23" data-duration="5.8" data-track-index="1">
+        <div id="cap4" class="cap cap-top">
+          <h2>A page for every release</h2>
+          <p>Poster, player, credits and links — ready to share.</p>
+        </div>
+      </div>
+
+      <!-- MOB · 28.8-32.8s Mobile -->
+      <section id="smob" class="clip" data-start="28.8" data-duration="4" data-track-index="0">
+        <div class="stars"></div>
+        <div id="capmob" class="cap cap-mob">
+          <h2>Made for mobile</h2>
+          <p>The same public page, perfectly fitted to a phone.</p>
+        </div>
+        <div class="phone-frame"><img id="mobimg" src="assets/06-mobile-public.png" alt="Moonroom public release page on a phone" /></div>
+      </section>
+
+      <!-- S5 · 32.8-44s Magic link + end card -->
+      <section id="s5" class="clip" data-start="32.8" data-duration="11.2" data-track-index="0">
+        <div class="stars"></div>
+        <div class="steps">
+          <div id="st1" class="step"><span>1</span>Create a release</div>
+          <div id="st2" class="step"><span>2</span>Copy the public link</div>
+          <div id="st3" class="step"><span>3</span>It opens anywhere <span class="small">— even a fresh browser</span></div>
+        </div>
+        <div id="s5frame" class="frame-side"><img id="s5img" src="assets/05-magic-link-fresh.png" alt="Release page opened from a magic share link in a fresh browser" /></div>
+        <div id="endcard" class="endcard" data-layout-allow-occlusion>
+          <div id="endmark" class="mark">☾</div>
+          <div id="endword" class="word">MOONROOM</div>
+          <div id="endurl" class="url">moonroom.hellovance.pro</div>
+          <div id="endrepo" class="repo">github.com/mangalbuilds/moonroom</div>
+        </div>
+      </section>
+
+      <!-- Audio: HeyGen human voiceover + cinematic music bed -->
+      <audio id="au-music" class="clip" src="assets/music-44.wav" data-start="0" data-duration="44" data-track-index="1" data-volume="0.32"></audio>
+      <audio id="au-tension" class="clip" src="assets/voice/tension.wav" data-start="0.15" data-duration="4.44" data-track-index="2" data-volume="1"></audio>
+      <audio id="au-moonrise" class="clip" src="assets/voice/moonrise.wav" data-start="4.8" data-duration="3.87" data-track-index="2" data-volume="1"></audio>
+      <audio id="au-library" class="clip" src="assets/voice/library.wav" data-start="12" data-duration="5.64" data-track-index="2" data-volume="1"></audio>
+      <audio id="au-workspace" class="clip" src="assets/voice/workspace.wav" data-start="19.4" data-duration="4.52" data-track-index="2" data-volume="1"></audio>
+      <audio id="au-public" class="clip" src="assets/voice/public.wav" data-start="24.6" data-duration="5.54" data-track-index="2" data-volume="1"></audio>
+      <audio id="au-magic" class="clip" src="assets/voice/magic.wav" data-start="33.2" data-duration="2.69" data-track-index="2" data-volume="1"></audio>
+      <audio id="au-endclose" class="clip" src="assets/voice/endclose.wav" data-start="40" data-duration="3.66" data-track-index="2" data-volume="1"></audio>
+
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // T1 — chaos posters slam in, then settle messy
+      const chaos = [
+        ["#p1", -260, -140, -14, 0], ["#p2", 240, -170, 9, 0.13],
+        ["#p3", -200, 180, -7, 0.26], ["#p4", 280, 150, 13, 0.39],
+        ["#p5", 220, 190, 6, 0.52], ["#p6", -260, 170, -11, 0.65],
+      ];
+      chaos.forEach(([sel, dx, dy, rot, at]) => {
+        tl.fromTo(sel, { x: dx, y: dy, rotation: rot + 26, opacity: at === 0 ? 0.35 : 0 }, { x: 0, y: 0, rotation: rot, opacity: 0.55, duration: 0.65, ease: "power3.out" }, at);
+        tl.to(sel, { y: rot > 0 ? 12 : -12, rotation: rot + (rot > 0 ? 2 : -2), duration: 1.5, ease: "sine.inOut" }, 1.3);
+      });
+      tl.fromTo("#tl1", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 0.35);
+      tl.fromTo("#tl2", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 1.05);
+      tl.fromTo("#tl3", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, 1.75);
+
+      // S1 — moonrise + kinetic words
+      tl.fromTo("#moonshadow", { x: 220, opacity: 0.92 }, { x: 118, opacity: 0.88, duration: 2.8, ease: "power2.out" }, 3);
+      tl.fromTo("#moon", { scale: 0.82, opacity: 0.55 }, { scale: 1, opacity: 1, duration: 2.8, ease: "power2.out" }, 3);
+      tl.fromTo("#moon", { y: 0 }, { y: 26, duration: 4.3, ease: "none" }, 3);
+      tl.fromTo("#w1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.6);
+      tl.fromTo("#w2", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.3);
+      tl.fromTo("#w3", { opacity: 0, y: 36, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 5.1);
+
+      // DASH — dashboard push-in; caption lands
+      tl.fromTo("#dashimg", { scale: 1.03 }, { scale: 1.12, duration: 3.8, ease: "power1.inOut" }, 7.5);
+      tl.fromTo("#capdash", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.3);
+
+      // S2 — library push-in
+      tl.fromTo("#s2img", { scale: 1.02 }, { scale: 1.12, duration: 6.8, ease: "power1.inOut" }, 11.5);
+      tl.fromTo("#cap2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 12.7);
+
+      // S3 — real before/after states: slow punch-in, crossfade at the tick moment
+      tl.fromTo("#wsb", { scale: 1.1, xPercent: -3, yPercent: -3 }, { scale: 1.28, xPercent: -7, yPercent: -7, duration: 3.8, ease: "power1.inOut" }, 19);
+      tl.fromTo("#wsa", { scale: 1.1, xPercent: -3, yPercent: -3, opacity: 0 }, { scale: 1.28, xPercent: -7, yPercent: -7, opacity: 1, duration: 0.35, ease: "power2.inOut" }, 20.6);
+      tl.fromTo("#cap3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 19.6);
+
+      // S4 — real public recording (play + scroll); caption top-right, clear of player
+      tl.fromTo("#cap4", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 23.8);
+
+      // MOB — phone frame rises in
+      tl.fromTo("#mobimg", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 29.2);
+      tl.fromTo("#capmob", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 29.6);
+
+      // S5 — steps, then end card performed in
+      tl.fromTo("#st1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 33.3);
+      tl.fromTo("#st2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 33.9);
+      tl.fromTo("#st3", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 34.5);
+      tl.fromTo("#s5img", { scale: 1.04 }, { scale: 1.1, duration: 3.2, ease: "power1.inOut" }, 33.2);
+      tl.to(["#st1", "#st2", "#st3", "#s5frame"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 36.8);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 37.2);
+      tl.fromTo("#endmark", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.6)" }, 37.5);
+      tl.fromTo("#endword", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 37.9);
+      tl.fromTo("#endurl", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 38.4);
+      tl.fromTo("#endrepo", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 38.9);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

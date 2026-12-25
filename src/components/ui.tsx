@@ -4,7 +4,7 @@ import { POSTER_PALETTES } from '../data'
 
 export function Poster({ r, className = '' }: { r: Release; className?: string }) {
   if (r.posterFile) {
-    return <img src={r.posterFile} alt={`Poster artwork for ${r.title}`} className={`h-full w-full object-cover ${className}`} loading="lazy" />
+    return <img src={r.posterFile} alt={`Poster artwork for ${r.title}`} className={`h-full w-full object-cover ${className}`} loading="lazy" decoding="async" />
   }
   const p = POSTER_PALETTES[r.posterPalette] ?? POSTER_PALETTES.amber
   return (

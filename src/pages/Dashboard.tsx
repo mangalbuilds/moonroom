@@ -14,8 +14,23 @@ function countdownParts(target: Date, now: Date) {
   return { days, hours, mins, secs }
 }
 
-export function Dashboard({ releases }: { releases: Release[] }) {
+/** Ticking isolated here so the rest of the dashboard does not re-render every second. */
+function CountdownBoxes({ target, title }: { target: Date; title: string }) {
   const now = useNow()
+  const parts = countdownParts(target, now)
+  return (
+    <div className="mt-6 flex items-start justify-center gap-3 sm:gap-5" role="timer" aria-label={`Countdown to ${title}: ${parts.days} days, ${parts.hours} hours, ${parts.mins} minutes`}>
+      {([[parts.days, 'DAYS'], [parts.hours, 'HRS'], [parts.mins, 'MIN'], [parts.secs, 'SEC']] as const).map(([v, l]) => (
+        <div key={l} className="min-w-16 rounded-xl bg-ink/60 px-3 py-2 backdrop-blur sm:min-w-20">
+          <span className="block font-display text-3xl font-bold tabular-nums sm:text-4xl">{String(v).padStart(2, '0')}</span>
+          <span className="text-[10px] font-bold tracking-widest text-muted">{l}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Dashboard({ releases }: { releases: Release[] }) {
   const next = useMemo(() => {
     const upcoming = releases
       .filter((r) => bucketOf(r) !== 'past')
@@ -31,8 +46,6 @@ export function Dashboard({ releases }: { releases: Release[] }) {
     .sort((a, b) => readiness(a) - readiness(b) || a.date.localeCompare(b.date))
     .slice(0, 4)
 
-  const parts = next ? countdownParts(new Date(`${next.date}T19:00:00`), now) : null
-
   return (
     <div className="space-y-6">
       <header>
@@ -41,7 +54,7 @@ export function Dashboard({ releases }: { releases: Release[] }) {
         <p className="mt-1 text-sm text-muted">Your creative production hub — every song and film, in one place.</p>
       </header>
 
-      {next && parts ? (
+      {next ? (
         <section aria-label="Next release countdown" className="relative overflow-hidden rounded-3xl border border-line">
           <div className="absolute inset-0">
             {next.posterFile
@@ -53,14 +66,7 @@ export function Dashboard({ releases }: { releases: Release[] }) {
             <p className="text-xs font-bold tracking-[0.35em] text-moon-soft">NEXT RELEASE</p>
             <h2 className="mt-2 font-display text-4xl font-bold sm:text-5xl">{next.title}</h2>
             <p className="mt-1 text-sm text-cream/80">{next.type} · {formatDate(next.date)} · {next.artist}</p>
-            <div className="mt-6 flex items-start justify-center gap-3 sm:gap-5" role="timer" aria-label={`Countdown to ${next.title}: ${parts.days} days, ${parts.hours} hours, ${parts.mins} minutes`}>
-              {([[parts.days, 'DAYS'], [parts.hours, 'HRS'], [parts.mins, 'MIN'], [parts.secs, 'SEC']] as const).map(([v, l]) => (
-                <div key={l} className="min-w-16 rounded-xl bg-ink/60 px-3 py-2 backdrop-blur sm:min-w-20">
-                  <span className="block font-display text-3xl font-bold tabular-nums sm:text-4xl">{String(v).padStart(2, '0')}</span>
-                  <span className="text-[10px] font-bold tracking-widest text-muted">{l}</span>
-                </div>
-              ))}
-            </div>
+            <CountdownBoxes target={new Date(`${next.date}T19:00:00`)} title={next.title} />
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               <a href={`#/release/${next.id}`} className="rounded-full bg-moon px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-moon-soft">Open workspace</a>
               <a href={publicHref(next)} className="rounded-full border border-cream/30 bg-ink/40 px-5 py-2.5 text-sm font-semibold backdrop-blur transition hover:bg-ink/70">View public page</a>

@@ -21,8 +21,8 @@ function StudioLayout({ route, storageError, notify, children }: {
   return (
     <div className="min-h-svh lg:grid lg:grid-cols-[240px_1fr]">
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="studio-ambient-blob absolute -top-36 right-[8%] h-[26rem] w-[26rem] rounded-full bg-moon/10 blur-3xl" />
-        <div className="studio-ambient-blob absolute -bottom-40 left-[28%] h-96 w-96 rounded-full bg-teal-400/10 blur-3xl" style={{ animationDelay: '-9s' }} />
+        <div className="studio-ambient-blob absolute -top-36 right-[8%] h-[26rem] w-[26rem] rounded-full" style={{ background: 'radial-gradient(circle, rgba(233,196,106,0.13) 0%, transparent 65%)' }} />
+        <div className="studio-ambient-blob absolute -bottom-40 left-[28%] h-96 w-96 rounded-full" style={{ animationDelay: '-9s', background: 'radial-gradient(circle, rgba(45,212,191,0.10) 0%, transparent 65%)' }} />
         <div className="moonroom-stars absolute -inset-10 opacity-50" />
       </div>
       <aside className="sticky top-0 z-10 hidden h-svh flex-col border-r border-line bg-panel px-4 py-6 lg:flex" aria-label="Studio">

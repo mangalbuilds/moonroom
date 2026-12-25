@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Poster for Monsoon Letters">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33512a"/><stop offset="1" stop-color="#0e180b"/></linearGradient><radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b7dd9a"/><stop offset="1" stop-color="#b7dd9a" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<circle cx="400" cy="330" r="230" fill="url(#moon)" opacity=".55"/>
+<circle cx="400" cy="330" r="105" fill="#b7dd9a"/>
+<circle cx="362" cy="305" r="95" fill="#33512a" opacity=".35"/>
+
+<path d="M0 720 Q200 600 400 690 T800 660 L800 1000 L0 1000 Z" fill="#060a05" opacity=".75"/><path d="M0 800 Q260 710 520 780 T800 760 L800 1000 L0 1000 Z" fill="#030402" opacity=".9"/>
+<text x="400" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="8" fill="#f3ede0" opacity=".75">MOONROOM STUDIOS</text>
+<text x="400" y="880" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="62" fill="#f7f2e7">MONSOON LETTERS</text>
+<text x="400" y="930" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="28" fill="#b7dd9a">Arjun Mehta</text>
+</svg>

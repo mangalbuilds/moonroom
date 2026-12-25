@@ -63,8 +63,8 @@ export function Library({ releases }: { releases: Release[] }) {
       {results.length ? (
         <ul key={`${type}-${bucket}`} className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4" aria-label="Releases">
           {results.map((r, i) => (
-            <li key={r.id} className="card-in flex" style={{ animationDelay: `${i * 70}ms` }}>
-              <a href={`#/release/${r.id}`} className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1.5 hover:border-moon/60 hover:shadow-[0_22px_48px_rgba(0,0,0,.55),0_0_0_1px_rgba(233,196,106,.25)] focus-visible:border-moon">
+            <li key={r.id} className="card-in flex" style={{ animationDelay: `${i * 40}ms` }}>
+              <a href={`#/release/${r.id}`} className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1.5 hover:border-moon/60 focus-visible:border-moon">
                 <span className="relative block aspect-[4/5] shrink-0 overflow-hidden">
                   <span className="block h-full w-full transition duration-500 group-hover:scale-[1.06]"><Poster r={r} /></span>
                   <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -translate-x-[160%] rotate-12 bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420%]" />
