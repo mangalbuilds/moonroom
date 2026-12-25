@@ -23,10 +23,11 @@ Built for **The Moon Devs** "Studio Tool" challenge (Option 3 — Release Tracke
 - **Full CRUD** — create, edit and delete (with confirmation) releases; every
   change updates the dashboard and library immediately and persists in the
   browser via `localStorage`.
-- **Public release pages** (`#/r/<slug>`) — full-bleed poster, description,
-  a working audio player or trailer embed, credits and useful links, with all
-  studio navigation hidden. Seeded demo releases ship with the app, so their
-  public links work in any fresh browser or device.
+- **Public release pages** (`#/r/<slug>`) — poster beside the title over a
+  blurred poster backdrop, a custom working audio player or trailer embed,
+  credits and useful links, with all studio navigation hidden. Seeded demo
+  releases ship with the app, so their public links work in any fresh browser
+  or device.
 
 ## Run locally
 
@@ -42,9 +43,9 @@ npm run build
 npm run preview    # http://localhost:4173
 ```
 
-Optional automated browser verification (headless Chrome, 17 checks covering
-CRUD, persistence, filters, playback, responsive overflow and fresh-context
-public pages):
+Optional automated browser verification (headless Chrome, 29 checks covering
+CRUD, persistence, filters, playback, responsive overflow, magic share links
+and fresh-context public pages):
 
 ```bash
 npm run preview -- --port 4173 --strictPort   # in one terminal
@@ -78,7 +79,8 @@ pages work from any static host with no server rewrites. No backend — by desig
 
 ## What I'd add next
 
-Backend persistence + accounts so the whole team shares one pipeline, upload
-handling for real cover art/audio, an AI "Spark" pass that drafts titles,
-descriptions and hashtags from the release brief, and shareable links that
-carry user-created releases across devices.
+Backend persistence + accounts so the whole team shares one pipeline (magic
+links already make individual releases portable — a database would replace
+snapshots with live shared data), upload handling for real cover art/audio,
+and an AI "Spark" pass that drafts titles, descriptions and hashtags from the
+release brief.
