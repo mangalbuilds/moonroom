@@ -4,6 +4,7 @@ import { formatDate } from '../types'
 import { Poster } from '../components/ui'
 import { AudioPlayer } from '../components/AudioPlayer'
 import { SEED_RELEASES } from '../data'
+import { decodeRelease } from '../share'
 
 function youtubeId(r: Release): string {
   const m = /(?:youtube\.com\/watch\?v=|youtu\.be\/|embed\/)([\w-]{6,})/.exec(r.mediaRef)
@@ -11,15 +12,21 @@ function youtubeId(r: Release): string {
   return /^[\w-]{6,}$/.test(r.mediaRef.trim()) ? r.mediaRef.trim() : ''
 }
 
-export function findForPublic(id: string, releases: Release[]): Release | undefined {
-  // Bundled seeds first-class: public links must work on a fresh device.
-  // Local edits win when present in this browser.
-  return releases.find((r) => r.id === id) ?? SEED_RELEASES.find((r) => r.id === id)
+export function findForPublic(id: string, releases: Release[], sharedParam?: string | null): Release | undefined {
+  // Priority: this browser's live data > snapshot carried in a magic
+  // share link > bundled seed catalogue. Seeded links stay clean/short.
+  const local = releases.find((r) => r.id === id)
+  if (local) return local
+  if (sharedParam) {
+    const decoded = decodeRelease(sharedParam)
+    if (decoded && decoded.id === id) return decoded
+  }
+  return SEED_RELEASES.find((r) => r.id === id)
 }
 
-export function PublicPage({ id, releases }: { id: string; releases: Release[] }) {
+export function PublicPage({ id, releases, sharedParam }: { id: string; releases: Release[]; sharedParam?: string | null }) {
   const [isPlaying, setIsPlaying] = useState(false)
-  const r = findForPublic(id, releases)
+  const r = findForPublic(id, releases, sharedParam)
 
   if (!r) {
     return (

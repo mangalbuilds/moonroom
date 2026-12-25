@@ -55,11 +55,15 @@ pages work from any static host with no server rewrites. No backend — by desig
 
 ## Honest limitations (prototype scope)
 
-- **Local edits stay local.** Releases you create/edit are stored in that
-  browser's `localStorage`. Seeded demo releases (bundled catalogue) are the
-  exception: their public pages render from shipped data anywhere, but they
-  show the *seeded* version on other devices. A real deployment would put the
-  catalogue behind a small API/database.
+- **Local edits stay local — with shareable snapshot links.** Releases you
+  create/edit are stored in that browser's `localStorage` (no account, no
+  syncing between devices). Seeded demo releases ship with the app, so their
+  short public links render from bundled data anywhere. For releases you
+  create, "Copy public link" produces a longer *magic link* with the release
+  encoded into the URL (`#/r/<slug>?d=…`), so that copied link opens on any
+  device — but it is a frozen snapshot: later edits don't change links copied
+  earlier, and the creator's browser always shows its live local version.
+  A real deployment would put the catalogue behind a small API/database.
 - **Demo media.** Music previews are 60-second cuts of SoundHelix demo tracks
   stored in `public/media/`; film trailers are Creative-Commons open movies
   from the Blender Foundation (Sintel, Tears of Steel, Big Buck Bunny),

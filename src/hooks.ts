@@ -78,10 +78,6 @@ export function useHashRoute(): string {
   return hash.replace(/^#/, '') || '/'
 }
 
-export function publicUrl(id: string): string {
-  return `${window.location.origin}${window.location.pathname}#/r/${id}`
-}
-
 export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text)

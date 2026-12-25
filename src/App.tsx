@@ -84,12 +84,13 @@ export default function App() {
   }, [toast])
 
   const isPublic = route.startsWith('/r/')
-  const publicId = isPublic ? decodeURIComponent(route.slice(3)) : ''
+  const publicId = isPublic ? decodeURIComponent(route.slice(3).split('?')[0]) : ''
+  const sharedParam = isPublic ? new URLSearchParams(route.slice(3).split('?')[1] ?? '').get('d') : null
   const workspaceId = route.startsWith('/release/') ? decodeURIComponent(route.slice('/release/'.length)) : ''
 
   let page: React.ReactNode
   if (isPublic) {
-    page = <PublicPage id={publicId} releases={releases} />
+    page = <PublicPage id={publicId} releases={releases} sharedParam={sharedParam} />
   } else if (route === '/' || route === '') {
     page = <Dashboard releases={releases} />
   } else if (route === '/library') {

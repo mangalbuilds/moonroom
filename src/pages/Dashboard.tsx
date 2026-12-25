@@ -3,6 +3,7 @@ import type { Release } from '../types'
 import { bucketOf, formatDate, missingAssets, readiness } from '../types'
 import { useNow } from '../hooks'
 import { Poster, TypeBadge, EmptyState } from '../components/ui'
+import { publicHref } from '../share'
 
 function countdownParts(target: Date, now: Date) {
   const diff = Math.max(0, target.getTime() - now.getTime())
@@ -62,7 +63,7 @@ export function Dashboard({ releases }: { releases: Release[] }) {
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               <a href={`#/release/${next.id}`} className="rounded-full bg-moon px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-moon-soft">Open workspace</a>
-              <a href={`#/r/${next.id}`} className="rounded-full border border-cream/30 bg-ink/40 px-5 py-2.5 text-sm font-semibold backdrop-blur transition hover:bg-ink/70">View public page</a>
+              <a href={publicHref(next)} className="rounded-full border border-cream/30 bg-ink/40 px-5 py-2.5 text-sm font-semibold backdrop-blur transition hover:bg-ink/70">View public page</a>
             </div>
           </div>
         </section>

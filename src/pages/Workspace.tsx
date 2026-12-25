@@ -3,7 +3,8 @@ import type { Release } from '../types'
 import { ASSET_ACTION_TEXT, formatDate, missingAssetKeys, readiness } from '../types'
 import { Poster, StageStepper, TypeBadge, EmptyState } from '../components/ui'
 import { ReleaseForm } from '../components/ReleaseForm'
-import { publicUrl, copyText } from '../hooks'
+import { copyText } from '../hooks'
+import { publicHref, publicUrl, isSeedId } from '../share'
 
 interface Props {
   release: Release | undefined
@@ -37,9 +38,15 @@ export function Workspace({ release: r, releases, onUpdate, onDelete, notify }: 
   const pct = readiness(r)
 
   async function copyLink() {
-    const url = publicUrl(r!.id)
+    const url = publicUrl(r!)
     const ok = await copyText(url)
-    notify(ok ? 'Public link copied to clipboard.' : `Copy failed — link is: ${url}`)
+    if (!ok) {
+      notify(`Copy failed — link is: ${url}`)
+    } else {
+      notify(isSeedId(r!.id)
+        ? 'Public link copied to clipboard.'
+        : 'Share link copied — it carries this release inside the URL, so it opens on any device.')
+    }
   }
 
   function toggleCheck(key: keyof Release['checklist'], v: boolean) {
@@ -65,7 +72,7 @@ export function Workspace({ release: r, releases, onUpdate, onDelete, notify }: 
           {r.description && <p className="mt-3 max-w-prose text-sm leading-relaxed text-cream/85">{r.description}</p>}
           {r.credits && <p className="mt-3 max-w-prose text-xs leading-relaxed text-muted"><span className="font-semibold text-cream/70">Credits:</span> {r.credits}</p>}
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={`#/r/${r.id}`} className="rounded-full bg-moon px-4 py-2 text-sm font-bold text-ink transition hover:bg-moon-soft">Preview public page</a>
+            <a href={publicHref(r)} className="rounded-full bg-moon px-4 py-2 text-sm font-bold text-ink transition hover:bg-moon-soft">Preview public page</a>
             <button type="button" onClick={copyLink} className="rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:bg-panel2">Copy public link</button>
             <button type="button" onClick={() => setEditing((e) => !e)} aria-expanded={editing} className="rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:bg-panel2">{editing ? 'Close editor' : 'Edit details'}</button>
           </div>
