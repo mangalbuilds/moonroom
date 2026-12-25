@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# HyperFrames trailer cache/artifacts (source + final mp4 are kept)
+submission/moonroom-trailer/.hyperframes/
+submission/moonroom-trailer/.media/
+submission/moonroom-trailer/.thumbnails/
+submission/moonroom-trailer/.transcode-cache/
+submission/moonroom-trailer/renders/
+submission/moonroom-trailer/assets/clips-raw/
