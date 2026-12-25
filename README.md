@@ -6,6 +6,9 @@ are still missing, and open a cinematic public page for any release.
 
 Built for **The Moon Devs** "Studio Tool" challenge (Option 3 — Release Tracker).
 
+**▶ Demo video:** https://youtu.be/rdBLOpFEq-U (44s cinematic trailer with AI voiceover)
+**Live:** https://moonroom.hellovance.pro/
+
 ## What it does
 
 - **Dashboard** — live countdown to the next release, studio stats (active
