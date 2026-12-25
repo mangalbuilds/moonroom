@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0d12;
+  --color-panel: #12161e;
+  --color-panel2: #171d28;
+  --color-line: #262e3d;
+  --color-moon: #e9c46a;
+  --color-moon-soft: #f4d58a;
+  --color-cream: #f3ede0;
+  --color-muted: #9aa7ba;
+  --color-ok: #7bd88a;
+  --color-warn: #f0a35e;
+  --color-bad: #f0716a;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+}
+
+html { color-scheme: dark; }
+body { background: var(--color-ink); color: var(--color-cream); font-family: var(--font-sans); }
+
+:focus-visible {
+  outline: 2px solid var(--color-moon);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.poster-shadow { box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06); }
+
+.scroll-x { overflow-x: auto; scrollbar-width: thin; }
+.scroll-x::-webkit-scrollbar { height: 6px; }
+.scroll-x::-webkit-scrollbar-thumb { background: #2c3648; border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Living Moon backdrop (public pages only) */
+@keyframes moonroom-spin { to { transform: rotate(360deg); } }
+@keyframes moonroom-halo {
+  0%, 100% { opacity: .32; transform: scale(1); }
+  50% { opacity: .58; transform: scale(1.14); }
+}
+@keyframes moonroom-twinkle {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+@keyframes moonroom-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-40px, 24px, 0); }
+}
+.moonroom-vinyl { animation: moonroom-spin 7s linear infinite; }
+.moonroom-halo { animation: moonroom-halo 6s ease-in-out infinite; }
+.moonroom-twinkle { animation: moonroom-twinkle 3.4s ease-in-out infinite; }
+.moonroom-stars {
+  background-image:
+    radial-gradient(2px 2px at 24px 34px, rgba(243,237,224,.95), transparent 60%),
+    radial-gradient(1.5px 1.5px at 90px 120px, rgba(243,237,224,.8), transparent 60%),
+    radial-gradient(2.5px 2.5px at 150px 60px, rgba(233,196,106,.9), transparent 60%),
+    radial-gradient(1.5px 1.5px at 60px 170px, rgba(243,237,224,.75), transparent 60%),
+    radial-gradient(1px 1px at 170px 150px, rgba(243,237,224,.65), transparent 60%),
+    radial-gradient(2px 2px at 120px 190px, rgba(174,198,232,.7), transparent 60%);
+  background-size: 190px 210px;
+  animation: moonroom-drift 70s linear infinite alternate;
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.card-in { animation: fadeUp .55s ease both; }
+.page-in { animation: fadeUp .35s ease both; }
+
+@keyframes eqBounce { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+.eq-bar { transform-origin: bottom; animation: eqBounce .8s ease-in-out infinite; }
+
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.13); } }
+.hero-zoom { animation: heroZoom 18s ease-in-out infinite alternate; }
+
+@keyframes ambientDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(70px, -34px) scale(1.16); }
+  100% { transform: translate(-46px, 24px) scale(.94); }
+}
+.studio-ambient-blob { animation: ambientDrift 24s ease-in-out infinite alternate; }
+
+@keyframes dustRise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: .85; }
+  85% { opacity: .45; }
+  100% { transform: translateY(-130px); opacity: 0; }
+}
+.dust { animation: dustRise 7s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-in, .page-in, .eq-bar, .hero-zoom, .studio-ambient-blob, .dust { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moonroom-vinyl, .moonroom-halo, .moonroom-twinkle, .moonroom-stars { animation: none !important; }
+}

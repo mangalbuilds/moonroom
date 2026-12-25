@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Poster for After the Rain">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3f3a"/><stop offset="1" stop-color="#04201f"/></linearGradient><radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8fe3d8"/><stop offset="1" stop-color="#8fe3d8" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<circle cx="400" cy="330" r="230" fill="url(#moon)" opacity=".55"/>
+<circle cx="400" cy="330" r="105" fill="#8fe3d8"/>
+<circle cx="362" cy="305" r="95" fill="#0c3f3a" opacity=".35"/>
+
+<g stroke="#bfe8e2" stroke-width="3" opacity=".5"><line x1="150" y1="60" x2="120" y2="220"/><line x1="300" y1="40" x2="270" y2="200"/><line x1="470" y1="70" x2="440" y2="230"/><line x1="620" y1="50" x2="590" y2="210"/></g><ellipse cx="400" cy="820" rx="340" ry="46" fill="#000" opacity=".45"/><ellipse cx="400" cy="812" rx="210" ry="26" fill="#0b2f2c" opacity=".8"/>
+<text x="400" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="8" fill="#f3ede0" opacity=".75">MOONROOM STUDIOS</text>
+<text x="400" y="880" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="62" fill="#f7f2e7">AFTER THE RAIN</text>
+<text x="400" y="930" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="28" fill="#8fe3d8">a short film</text>
+</svg>
