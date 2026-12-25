@@ -10,8 +10,8 @@
 - [x] Workspace CRUD: create/edit/delete-confirm, stage stepper, readiness checklist, recommended actions, localStorage (+ corrupt-storage fallback banner)
 - [x] Public pages `#/r/:slug`: no studio chrome, real audio/verified trailer embeds, credits/links, not-found state
 - [x] Verification: build PASS, 17/17 puppeteer checks PASS, 0 console errors, desktop/tablet/mobile screenshots — `scripts/verify.mjs`
-- [ ] Deploy live (needs user's `vercel login` or GitHub push — Vercel returned no-credentials/403 on 25 Dec)
-- [ ] Public GitHub repo (gh logged in as mangalbuilds; push not requested yet)
+- [ ] Deploy live (needs user's `vercel login` or Vercel Git-import of the now-pushed repo — Vercel returned no-credentials/403 on 25 Dec)
+- [x] Public GitHub repo: https://github.com/mangalbuilds/moonroom (main @ 510d41f, pushed 25 Dec)
 - [ ] README done — demo recording + portal submission pending live URL
 
 ## 26 Dec build plan (~3.5–4 hrs)
